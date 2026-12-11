@@ -4,216 +4,399 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Maktabat al-Ilm | مكتبة العلم</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --green: #183d32;
+  --gold: #a98a58;
+  --background: #fbfaf7;
+  --muted: #85857f;
+}
 
 body {
-  margin: 0;
-  background: #f7f5ef;
-  color: #26362f;
+  background: var(--background);
+  color: #242b27;
   font-family: 'DM Sans', sans-serif;
 }
 
-header {
-  background: #183d32;
-  color: white;
-  padding: 20px 7%;
+nav {
+  height: 76px;
+  padding: 0 7%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #eceae4;
+  background: #fff;
 }
 
 .logo {
   font-family: 'Amiri', serif;
   font-size: 27px;
+  font-weight: bold;
+  color: var(--green);
 }
 
-.logo span { color: #d8bd89; }
+.logo span {
+  color: var(--gold);
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #555b56;
+  font-size: 13px;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
 
 .hero {
   text-align: center;
-  padding: 75px 20px;
-  background: linear-gradient(145deg,#183d32,#285b49);
-  color: white;
+  padding: 75px 20px 45px;
 }
 
-.arabic {
-  font-family: 'Amiri',serif;
-  font-size: 38px;
-  color: #e3c58d;
+.hero .arabic {
+  font-family: 'Amiri', serif;
+  font-size: 32px;
+  color: var(--gold);
+  margin-bottom: 8px;
 }
 
-.hero h1 { font-size: 38px; }
+.hero h1 {
+  font-size: clamp(27px, 4vw, 42px);
+  font-weight: 500;
+  letter-spacing: -1.5px;
+  color: #242b27;
+}
 
 .hero p {
-  color: #d5e1d8;
+  max-width: 520px;
+  margin: 13px auto 0;
+  color: var(--muted);
+  font-size: 14px;
   line-height: 1.8;
 }
 
 main {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: auto;
-  padding: 45px 20px;
+  padding: 30px 25px 80px;
 }
 
-h2 { color: #183d32; }
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
 
-#search {
-  width: 100%;
-  padding: 16px;
-  border: 1px solid #e8e4d9;
-  border-radius: 8px;
-  font-size: 15px;
+.toolbar h2 {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.search {
+  width: min(300px, 100%);
+  padding: 12px 16px;
+  border: 1px solid #e8e6df;
+  border-radius: 6px;
   background: white;
-  margin-bottom: 20px;
+  font: inherit;
+  outline: none;
+}
+
+.search:focus {
+  border-color: var(--gold);
 }
 
 .categories {
   display: flex;
-  flex-wrap: wrap;
   gap: 9px;
-  margin-bottom: 30px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  margin-bottom: 24px;
 }
 
 .category {
-  padding: 10px 17px;
-  border: 1px solid #e8e4d9;
-  border-radius: 30px;
+  flex-shrink: 0;
+  border: 1px solid #e9e7e0;
   background: white;
+  color: #555b56;
+  padding: 9px 16px;
+  border-radius: 30px;
+  font: inherit;
+  font-size: 12px;
   cursor: pointer;
 }
 
-.category.active {
-  background: #183d32;
+.category.active,
+.category:hover {
+  background: var(--green);
   color: white;
+  border-color: var(--green);
 }
 
 .book-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill,minmax(175px,1fr));
-  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
 }
 
 .book-card {
   background: white;
-  border: 1px solid #e8e4d9;
-  border-radius: 10px;
-  padding: 12px;
-  transition: .2s;
+  border: 1px solid #eeece6;
+  border-radius: 8px;
+  padding: 14px;
+  transition: .25s;
 }
 
 .book-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px #0000000b;
 }
 
 .cover {
-  height: 220px;
-  background: linear-gradient(145deg,#285b49,#102c23);
-  border: 5px double #c6a66d;
-  color: #f3dfb1;
+  height: 245px;
+  background: #eae7df;
   display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  padding: 15px;
-  font-family: 'Amiri',serif;
-  font-size: 22px;
   overflow: hidden;
   position: relative;
 }
 
 .cover img {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  position: absolute;
+  inset: 0;
+  background: #f5f3ed;
 }
 
-.book-category {
-  color: #b18b50;
-  font-size: 11px;
-  margin-top: 13px;
+.cover-design {
+  width: 74%;
+  height: 88%;
+  background: linear-gradient(145deg, #245743, #102e23);
+  border: 4px double #c9ae77;
+  color: #f0dcae;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 12px;
+}
+
+.cover-design .arabic {
+  font-family: 'Amiri', serif;
+  font-size: 27px;
+  line-height: 1.5;
+}
+
+.cover-design .english {
+  font-family: 'Amiri', serif;
+  font-size: 16px;
+  margin-top: 12px;
+}
+
+.cover-design small {
+  font-size: 8px;
+  letter-spacing: 2px;
+  margin-top: 15px;
+}
+
+.category-label {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 1px;
   text-transform: uppercase;
+  margin-top: 15px;
 }
 
 .book-card h3 {
-  color: #183d32;
   font-size: 16px;
+  line-height: 1.5;
+  font-weight: 600;
+  margin-top: 8px;
+  color: #26372f;
 }
 
 .author {
-  color: #77786e;
   font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+  min-height: 18px;
 }
 
 .open-book {
   display: block;
-  background: #183d32;
-  color: white;
+  margin-top: 15px;
   padding: 11px;
   text-align: center;
   text-decoration: none;
+  background: var(--green);
+  color: white;
+  font-size: 12px;
   border-radius: 5px;
-  margin-top: 15px;
-  font-size: 13px;
+}
+
+.open-book:hover {
+  background: #285b49;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 50px;
+  grid-column: 1/-1;
 }
 
 footer {
   text-align: center;
-  background: #183d32;
-  color: white;
-  padding: 35px 15px;
+  background: white;
+  border-top: 1px solid #eceae4;
+  padding: 35px 20px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
 }
 
-footer .arabic { font-size: 30px; }
+footer .arabic {
+  font-family: 'Amiri', serif;
+  font-size: 28px;
+  color: var(--green);
+}
 
-@media(max-width:500px) {
-  .hero h1 { font-size: 28px; }
+@media (max-width: 650px) {
+  nav {
+    padding: 0 17px;
+    height: 65px;
+  }
+
+  .nav-links {
+    gap: 13px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .hero {
+    padding: 55px 18px 35px;
+  }
+
+  main {
+    padding: 25px 15px 55px;
+  }
+
   .book-grid {
-    grid-template-columns: repeat(2,minmax(0,1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
-  .cover { height: 180px; }
+
+  .book-card {
+    padding: 9px;
+  }
+
+  .cover {
+    height: 190px;
+  }
+
+  .cover-design .arabic {
+    font-size: 22px;
+  }
+
+  .book-card h3 {
+    font-size: 14px;
+  }
+
+  .author {
+    font-size: 11px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .book-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
+<nav>
   <div class="logo">مكتبة <span>العلم</span></div>
-  <small>Digital Islamic Library</small>
-</header>
+
+  <div class="nav-links">
+    <a href="#discover">Discover</a>
+    <a href="#categories">Categories</a>
+    <a href="#about">About</a>
+  </div>
+</nav>
 
 <section class="hero">
   <div class="arabic">مَكْتَبَةُ الْعِلْمِ</div>
-  <h1>A World of Beneficial Knowledge</h1>
-  <p>Explore Islamic books, discover knowledge and share its benefits.</p>
+  <h1>Discover Beneficial Knowledge</h1>
+  <p>
+    A carefully organized collection of Islamic books
+    and resources for students of knowledge and readers.
+  </p>
 </section>
 
-<main>
-  <h2>Explore Our Library</h2>
+<main id="discover">
 
-  <input id="search" type="search"
-    placeholder="Search books or authors...">
+  <div class="toolbar">
+    <h2>Explore the Library</h2>
+    <input
+      class="search"
+      id="search"
+      type="search"
+      placeholder="Search books, authors..."
+    >
+  </div>
 
   <div class="categories" id="categories"></div>
 
-  <div class="book-grid" id="books"></div>
+  <div class="book-grid" id="bookGrid"></div>
+
 </main>
 
-<footer>
+<footer id="about">
   <div class="arabic">رَبِّ زِدْنِي عِلْمًا</div>
   <p>My Lord, increase me in knowledge.</p>
-  <small>Maktabat al-Ilm</small>
+  <p>Maktabat al-Ilm · مكتبة العلم</p>
 </footer>
 
 <script>
+
+// ADD YOUR BOOKS HERE
+
 const books = [
   {
     title: "Kitab at-Tawheed",
@@ -242,7 +425,7 @@ const books = [
   {
     title: "Al-Ajurrumiyyah",
     author: "Ibn Ajurrum",
-    category: "Arabic Grammar",
+    category: "Arabic",
     arabic: "الآجرومية",
     link: "",
     cover: ""
@@ -265,83 +448,109 @@ const books = [
   }
 ];
 
-let selected = "All";
+let active = "All";
 
-const grid = document.getElementById("books");
+const grid = document.getElementById("bookGrid");
 const search = document.getElementById("search");
 const categoryBox = document.getElementById("categories");
 
-function escapeHTML(value) {
+function safe(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;",
-    '"': "&quot;", "'": "&#39;"
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
   })[c]);
 }
 
-function showCategories() {
-  const all = ["All", ...new Set(books.map(b => b.category))];
+function renderCategories() {
+  const list = ["All", ...new Set(books.map(b => b.category))];
 
-  categoryBox.innerHTML = all.map(c =>
-    `<button class="category ${c === selected ? "active" : ""}"
-    data-category="${escapeHTML(c)}">${escapeHTML(c)}</button>`
-  ).join("");
+  categoryBox.innerHTML = list.map(c => `
+    <button class="category ${active === c ? "active" : ""}"
+      data-cat="${safe(c)}">${safe(c)}</button>
+  `).join("");
 
-  categoryBox.querySelectorAll("button").forEach(button => {
-    button.addEventListener("click", () => {
-      selected = button.dataset.category;
-      showCategories();
-      showBooks();
+  categoryBox.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      active = btn.dataset.cat;
+      renderCategories();
+      renderBooks();
     });
   });
 }
 
-function showBooks() {
-  const query = search.value.toLowerCase().trim();
+function renderBooks() {
+  const q = search.value.toLowerCase().trim();
 
-  const filtered = books.filter(b => {
+  const result = books.filter(b => {
     const categoryMatch =
-      selected === "All" || b.category === selected;
+      active === "All" || b.category === active;
 
     const searchMatch =
-      [b.title,b.author,b.category,b.arabic]
-      .join(" ").toLowerCase().includes(query);
+      [b.title, b.author, b.category, b.arabic]
+      .join(" ").toLowerCase().includes(q);
 
     return categoryMatch && searchMatch;
   });
 
-  if (!filtered.length) {
-    grid.innerHTML = "<p>No books found.</p>";
+  if (!result.length) {
+    grid.innerHTML = '<div class="empty">No books found.</div>';
     return;
   }
 
-  grid.innerHTML = filtered.map(b => {
+  grid.innerHTML = result.map(b => {
     const validLink =
       /^https:\/\/(drive\.google\.com|docs\.google\.com)\//.test(b.link);
 
     return `
       <article class="book-card">
+
         <div class="cover">
-          ${escapeHTML(b.arabic)}
-          ${b.cover ? `<img src="${escapeHTML(b.cover)}" alt="Book cover">` : ""}
+          <div class="cover-design">
+            <div class="arabic">${safe(b.arabic)}</div>
+            <div class="english">${safe(b.title)}</div>
+            <small>MAKTABAT AL-ILM</small>
+          </div>
+          ${b.cover ? `
+            <img src="${safe(b.cover)}"
+              alt="${safe(b.title)} cover"
+              onerror="this.remove()">
+          ` : ""}
         </div>
-        <div class="book-category">${escapeHTML(b.category)}</div>
-        <h3>${escapeHTML(b.title)}</h3>
-        <div class="author">${escapeHTML(b.author)}</div>
-        ${validLink ?
-          `<a class="open-book" href="${escapeHTML(b.link)}"
-          target="_blank" rel="noopener noreferrer">Open Book ↗</a>` :
-          `<div class="open-book">Coming Soon</div>`
-        }
+
+        <span class="category-label">${safe(b.category)}</span>
+
+        <h3>${safe(b.title)}</h3>
+
+        <div class="author">${safe(b.author)}</div>
+
+        ${validLink ? `
+          <a class="open-book"
+            href="${safe(b.link)}"
+            target="_blank"
+            rel="noopener noreferrer">
+            Open Book ↗
+          </a>
+        ` : `
+          <div class="open-book" style="opacity:.55">
+            Coming Soon
+          </div>
+        `}
+
       </article>
     `;
   }).join("");
 }
 
-search.addEventListener("input", showBooks);
+search.addEventListener("input", renderBooks);
 
-showCategories();
-showBooks();
+renderCategories();
+renderBooks();
+
 </script>
 
 </body>
-</html>
+  </html>
+  
