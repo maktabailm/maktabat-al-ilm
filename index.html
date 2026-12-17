@@ -1,636 +1,916 @@
- <!DOCTYPE html>  <html lang="en">    <head>    
-<meta charset="UTF-8">    
-<meta name="viewport" content="width=device-width, initial-scale=1.0">  <title>Maktabat al-Ilm | مكتبة العلم</title>  <link rel="preconnect" href="https://fonts.googleapis.com">    
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">  <style>    
-* {    
-  box-sizing: border-box;    
-  margin: 0;    
-  padding: 0;    
-}    :root {
---green: #183d32;
---gold: #a98a58;
---background: #fbfaf7;
---muted: #85857f;
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102f29">
+<title>Maktabat al-Ilm | مكتبة العلم</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green:#103d32;
+  --green2:#176653;
+  --purple:#59418c;
+  --gold:#d4ad65;
+  --cream:#fffaf0;
+  --white:#ffffff;
+  --ink:#202b27;
+  --muted:#858b86;
+  --line:#eae8df;
+  --shadow:0 15px 45px rgba(24,53,43,.09);
 }
 
-body {
-background: var(--background);
-color: #242b27;
-font-family: 'DM Sans', sans-serif;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  overflow-x:hidden;
 }
 
-nav {
-height: 76px;
-padding: 0 7%;
-display: flex;
-align-items: center;
-justify-content: space-between;
-border-bottom: 1px solid #eceae4;
-background: #fff;
+button,input{font:inherit}
+
+nav{
+  position:sticky;
+  top:0;
+  z-index:100;
+  height:76px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
 }
 
-.logo {
-font-family: 'Amiri', serif;
-font-size: 27px;
-font-weight: bold;
-color: var(--green);
+.logo{
+  font-family:'Amiri',serif;
+  font-size:29px;
+  font-weight:bold;
+  color:var(--green);
+}
+.logo span{color:var(--gold)}
+
+.nav-links{display:flex;gap:27px}
+.nav-links a{
+  text-decoration:none;
+  color:#56615a;
+  font-size:13px;
+  transition:.3s;
+}
+.nav-links a:hover{color:var(--purple)}
+
+.hero{
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  padding:85px 20px 70px;
+  background:
+    radial-gradient(circle at 10% 20%,#e8d9b9 0,transparent 30%),
+    radial-gradient(circle at 90% 80%,#d8e9df 0,transparent 30%),
+    linear-gradient(135deg,#fffaf0,#f4f0e6);
 }
 
-.logo span {
-color: var(--gold);
+.hero:before,.hero:after{
+  content:"";
+  position:absolute;
+  border:1px solid rgba(169,138,88,.2);
+  border-radius:50%;
+  width:300px;height:300px;
+  pointer-events:none;
+}
+.hero:before{top:-200px;left:-100px}
+.hero:after{bottom:-220px;right:-100px}
+
+.hero-content{position:relative;z-index:1}
+
+.hero-logo{
+  font-family:'Amiri',serif;
+  color:var(--gold);
+  font-size:45px;
+  margin-bottom:10px;
+  animation:fadeUp .9s ease both;
 }
 
-.nav-links {
-display: flex;
-gap: 28px;
-align-items: center;
+.hero h1{
+  font-size:clamp(32px,6vw,57px);
+  line-height:1.2;
+  letter-spacing:-2px;
+  color:var(--green);
+  animation:fadeUp .9s .1s ease both;
 }
 
-.nav-links a {
-text-decoration: none;
-color: #555b56;
-font-size: 13px;
+.hero p{
+  max-width:590px;
+  margin:18px auto 0;
+  color:#747b75;
+  font-size:15px;
+  line-height:1.9;
+  animation:fadeUp .9s .2s ease both;
 }
 
-.nav-links a:hover {
-color: var(--gold);
+.hero-tag{
+  display:inline-block;
+  margin-top:26px;
+  padding:10px 20px;
+  border:1px solid #dfd0ad;
+  background:#ffffffa6;
+  color:#947343;
+  border-radius:30px;
+  font-size:11px;
+  letter-spacing:2px;
 }
 
-.hero {
-text-align: center;
-padding: 75px 20px 45px;
+main{
+  max-width:1250px;
+  margin:auto;
+  padding:50px 25px 90px;
 }
 
-.hero .arabic {
-font-family: 'Amiri', serif;
-font-size: 32px;
-color: var(--gold);
-margin-bottom: 8px;
+.language-panel{
+  position:relative;
+  overflow:hidden;
+  padding:38px;
+  border-radius:28px;
+  background:linear-gradient(125deg,#10392f,#145746,#342c59);
+  box-shadow:0 20px 55px rgba(16,57,47,.18);
+  text-align:center;
+  color:white;
+  margin-bottom:65px;
+  animation:fadeUp .8s ease both;
 }
 
-.hero h1 {
-font-size: clamp(27px, 4vw, 42px);
-font-weight: 500;
-letter-spacing: -1.5px;
-color: #242b27;
+.language-panel:before{
+  content:"";
+  position:absolute;
+  width:280px;height:280px;
+  border-radius:50%;
+  border:1px solid #ffffff19;
+  top:-160px;right:-70px;
 }
 
-.hero p {
-max-width: 520px;
-margin: 13px auto 0;
-color: var(--muted);
-font-size: 14px;
-line-height: 1.8;
+.language-panel h2{
+  position:relative;
+  font-size:28px;
+  margin-bottom:8px;
 }
 
-main {
-max-width: 1200px;
-margin: auto;
-padding: 30px 25px 80px;
+.language-panel>p{
+  color:#d1ddd7;
+  font-size:14px;
+  margin-bottom:28px;
 }
 
-.toolbar {
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 15px;
-flex-wrap: wrap;
-margin-bottom: 24px;
+.language-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  position:relative;
 }
 
-.toolbar h2 {
-font-size: 19px;
-font-weight: 600;
+.language-card{
+  min-height:165px;
+  padding:20px 10px;
+  border:1px solid #ffffff35;
+  border-radius:22px;
+  background:#ffffff0c;
+  color:white;
+  cursor:pointer;
+  transition:transform .35s,background .35s,box-shadow .35s;
 }
 
-.search {
-width: min(300px, 100%);
-padding: 12px 16px;
-border: 1px solid #e8e6df;
-border-radius: 6px;
-background: white;
-font: inherit;
-outline: none;
+.language-card:hover{
+  transform:translateY(-8px);
+  background:#ffffff20;
 }
 
-.search:focus {
-border-color: var(--gold);
+.language-card.active{
+  background:linear-gradient(145deg,#fff2d3,#e8d5a8);
+  color:#173d32;
+  border-color:#fff2d3;
+  box-shadow:0 12px 30px #00000025;
+  transform:translateY(-4px);
 }
 
-.categories {
-display: flex;
-gap: 9px;
-overflow-x: auto;
-padding-bottom: 12px;
-margin-bottom: 24px;
+.language-symbol{
+  display:block;
+  font-family:'Amiri',serif;
+  font-size:38px;
+  margin-bottom:8px;
 }
 
-.category {
-flex-shrink: 0;
-border: 1px solid #e9e7e0;
-background: white;
-color: #555b56;
-padding: 9px 16px;
-border-radius: 30px;
-font: inherit;
-font-size: 12px;
-cursor: pointer;
+.language-name{
+  display:block;
+  font-weight:700;
+  font-size:16px;
 }
 
-.category.active,
-.category:hover {
-background: var(--green);
-color: white;
-border-color: var(--green);
+.language-count{
+  display:block;
+  margin-top:9px;
+  font-size:12px;
+  opacity:.75;
 }
 
-.book-grid {
-display: grid;
-grid-template-columns: repeat(3, minmax(0, 1fr));
-gap: 22px;
+.library-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:23px;
 }
 
-.book-card {
-background: white;
-border: 1px solid #eeece6;
-border-radius: 8px;
-padding: 14px;
-transition: .25s;
+.library-heading h2{
+  font-size:27px;
+  color:var(--green);
 }
 
-.book-card:hover {
-transform: translateY(-5px);
-box-shadow: 0 12px 30px #0000000b;
+.count{
+  background:#f0e7d4;
+  color:#896c3d;
+  padding:9px 18px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:700;
 }
 
-.cover {
-height: 245px;
-background: #eae7df;
-display: flex;
-align-items: center;
-justify-content: center;
-overflow: hidden;
-position: relative;
+.search-wrap{position:relative;margin-bottom:35px}
+
+.search{
+  width:100%;
+  padding:19px 22px 19px 52px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  background:white;
+  outline:none;
+  font-size:15px;
+  box-shadow:0 5px 20px #00000005;
+  transition:.3s;
 }
 
-.cover img {
-width: 100%;
-height: 100%;
-object-fit: contain;
-position: absolute;
-inset: 0;
-background: #f5f3ed;
+.search:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 4px #d4ad6520;
 }
 
-.cover-design {
-width: 74%;
-height: 88%;
-background: linear-gradient(145deg, #245743, #102e23);
-border: 4px double #c9ae77;
-color: #f0dcae;
-display: flex;
-flex-direction: column;
-justify-content: center;
-align-items: center;
-text-align: center;
-padding: 12px;
+.search-icon{
+  position:absolute;
+  left:19px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#9a9b91;
+  font-size:19px;
 }
 
-.cover-design .arabic {
-font-family: 'Amiri', serif;
-font-size: 27px;
-line-height: 1.5;
+.section-label{
+  font-size:12px;
+  letter-spacing:2px;
+  color:#99978d;
+  margin-bottom:15px;
+  text-transform:uppercase;
 }
 
-.cover-design .english {
-font-family: 'Amiri', serif;
-font-size: 16px;
-margin-top: 12px;
+.categories{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:32px;
 }
 
-.cover-design small {
-font-size: 8px;
-letter-spacing: 2px;
-margin-top: 15px;
+.category{
+  padding:10px 19px;
+  border:1px solid var(--line);
+  background:white;
+  color:#626b64;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:12px;
+  transition:.3s;
 }
 
-.category-label {
-display: inline-block;
-color: var(--gold);
-font-size: 10px;
-letter-spacing: 1px;
-text-transform: uppercase;
-margin-top: 15px;
+.category:hover{
+  border-color:var(--purple);
+  color:var(--purple);
+  transform:translateY(-2px);
 }
 
-.book-card h3 {
-font-size: 16px;
-line-height: 1.5;
-font-weight: 600;
-margin-top: 8px;
-color: #26372f;
+.category.active{
+  background:var(--purple);
+  color:white;
+  border-color:var(--purple);
+  box-shadow:0 6px 18px #59418c35;
 }
 
-.author {
-font-size: 12px;
-color: var(--muted);
-margin-top: 6px;
-min-height: 18px;
+.book-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:23px;
 }
 
-.open-book {
-display: block;
-margin-top: 15px;
-padding: 11px;
-text-align: center;
-text-decoration: none;
-background: var(--green);
-color: white;
-font-size: 12px;
-border-radius: 5px;
+.book-card{
+  min-width:0;
+  padding:15px;
+  border-radius:19px;
+  background:white;
+  border:1px solid #eeeae1;
+  box-shadow:0 5px 20px #00000006;
+  transition:transform .35s,box-shadow .35s;
+  animation:fadeUp .5s ease both;
 }
 
-.open-book:hover {
-background: #285b49;
+.book-card:hover{
+  transform:translateY(-9px);
+  box-shadow:var(--shadow);
+  border-color:#e2d4b5;
 }
 
-.empty {
-text-align: center;
-color: var(--muted);
-padding: 50px;
-grid-column: 1/-1;
+.cover{
+  height:255px;
+  background:linear-gradient(145deg,#f0eee6,#e6e2d7);
+  border-radius:13px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
 }
 
-footer {
-text-align: center;
-background: white;
-border-top: 1px solid #eceae4;
-padding: 35px 20px;
-color: var(--muted);
-font-size: 12px;
-line-height: 2;
+.cover img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  position:absolute;
+  inset:0;
+  background:#f5f3ed;
+  transition:transform .5s;
 }
 
-footer .arabic {
-font-family: 'Amiri', serif;
-font-size: 28px;
-color: var(--green);
+.book-card:hover .cover img{transform:scale(1.045)}
+
+.cover-design{
+  width:75%;
+  height:88%;
+  background:linear-gradient(145deg,#245743,#102e23);
+  border:4px double #c9ae77;
+  color:#f0dcae;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:12px;
 }
 
-@media (max-width: 650px) {
-nav {
-padding: 0 17px;
-height: 65px;
+.cover-design .arabic{
+  font-family:'Amiri',serif;
+  font-size:26px;
 }
 
-.nav-links {
-gap: 13px;
+.cover-design .english{
+  font-family:'Amiri',serif;
+  font-size:15px;
+  margin-top:10px;
 }
 
-.nav-links a {
-font-size: 11px;
+.cover-design small{
+  font-size:8px;
+  letter-spacing:2px;
+  margin-top:15px;
 }
 
-.logo {
-font-size: 22px;
+.category-label{
+  display:inline-block;
+  margin-top:15px;
+  color:#a18551;
+  font-size:10px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
 }
 
-.hero {
-padding: 55px 18px 35px;
+.book-card h3{
+  margin-top:8px;
+  color:#263b32;
+  font-size:16px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
 }
 
-main {
-padding: 25px 15px 55px;
+.author{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:6px;
+  min-height:35px;
+  overflow-wrap:anywhere;
 }
 
-.book-grid {
-grid-template-columns: repeat(2, minmax(0, 1fr));
-gap: 12px;
+.open-book{
+  display:block;
+  text-align:center;
+  margin-top:15px;
+  padding:13px;
+  border-radius:10px;
+  background:linear-gradient(110deg,var(--green),var(--green2));
+  color:white;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:600;
+  transition:.3s;
 }
 
-.book-card {
-padding: 9px;
+.open-book:hover{
+  background:linear-gradient(110deg,var(--purple),#8062ac);
+  box-shadow:0 8px 18px #59418c35;
 }
 
-.cover {
-height: 190px;
+.empty{
+  grid-column:1/-1;
+  padding:65px 20px;
+  text-align:center;
+  background:white;
+  border:1px dashed #d9d3c5;
+  border-radius:20px;
+  color:#85857f;
+  line-height:2;
 }
 
-.cover-design .arabic {
-font-size: 22px;
+.empty strong{
+  display:block;
+  font-size:20px;
+  color:var(--green);
 }
 
-.book-card h3 {
-font-size: 14px;
+footer{
+  text-align:center;
+  padding:55px 20px;
+  background:linear-gradient(120deg,#102f29,#1c5141);
+  color:#d7e2db;
+  line-height:2;
 }
 
-.author {
-font-size: 11px;
-}
+footer .arabic{
+  font-family:'Amiri',serif;
+  color:var(--gold);
+  font-size:34px;
 }
 
-@media (min-width: 1000px) {
-.book-grid {
-grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-}
-</style>  </head>  <body>  <nav>
+footer p{font-size:12px}
+footer .copyright{margin-top:20px;opacity:.65}
 
-  <div class="logo">مكتبة <span>العلم</span></div>    <div class="nav-links">    
-    <a href="#discover">Discover</a>    
-    <a href="#categories">Categories</a>    
-    <a href="#about">About</a>    
-  </div>    
-</nav>  <section class="hero">    
-  <div class="arabic">مَكْتَبَةُ الْعِلْمِ</div>    
-  <h1>Discover Beneficial Knowledge</h1>    
-  <p>    
-    A carefully organized collection of Islamic books    
-    and resources for students of knowledge and readers.    
-  </p>    
-</section>  <main id="discover">    <div class="toolbar">    
-    <h2>Explore the Library</h2>    
-    <input    
-      class="search"    
-      id="search"    
-      type="search"    
-      placeholder="Search books, authors..."    
-    >    
-  </div>    <div class="categories" id="categories"></div>    <div class="book-grid" id="bookGrid"></div>  </main>  <footer id="about">    
-  <div class="arabic">رَبِّ زِدْنِي عِلْمًا</div>    
-  <p>My Lord, increase me in knowledge.</p>    
-  <p>Maktabat al-Ilm · مكتبة العلم</p>    
-</footer>  <script>    // ADD YOUR BOOKS HERE
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
+}
 
+@media(max-width:800px){
+  .book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cover{height:210px}
+  main{padding:35px 17px 65px}
+  .language-panel{padding:30px 18px}
+}
+
+@media(max-width:480px){
+  nav{height:65px;padding:0 16px}
+  .logo{font-size:23px}
+  .nav-links{gap:13px}
+  .nav-links a{font-size:11px}
+  .hero{padding:60px 18px 50px}
+  .hero-logo{font-size:37px}
+  .hero h1{font-size:35px}
+  .hero p{font-size:13px}
+  .language-panel{border-radius:22px;margin-bottom:45px}
+  .language-panel h2{font-size:23px}
+  .language-grid{gap:9px}
+  .language-card{min-height:150px;padding:15px 5px;border-radius:17px}
+  .language-symbol{font-size:30px}
+  .language-name{font-size:13px}
+  .language-count{font-size:10px}
+  .library-heading h2{font-size:23px}
+  .book-grid{gap:12px}
+  .book-card{padding:9px;border-radius:14px}
+  .cover{height:185px}
+  .book-card h3{font-size:13px}
+  .author{font-size:10px}
+  .open-book{font-size:11px;padding:11px 5px}
+  .category{padding:9px 13px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">مكتبة <span>العلم</span></div>
+  <div class="nav-links">
+    <a href="#discover">Discover</a>
+    <a href="#categories">Categories</a>
+    <a href="#about">About</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-logo">مَكْتَبَةُ الْعِلْمِ</div>
+    <h1>Discover Beneficial<br>Knowledge</h1>
+    <p>
+      A beautiful collection of Islamic books and beneficial
+      resources for students of knowledge and readers.
+    </p>
+    <div class="hero-tag">A JOURNEY TOWARDS KNOWLEDGE</div>
+  </div>
+</section>
+
+<main id="discover">
+
+  <section class="language-panel">
+    <h2>Choose Your Language</h2>
+    <p>Select a language to explore its book collection.</p>
+    <div class="language-grid" id="languageGrid"></div>
+  </section>
+
+  <div class="library-heading">
+    <h2 id="libraryTitle">Arabic Library</h2>
+    <span class="count" id="bookCount">0 Books</span>
+  </div>
+
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input
+      type="search"
+      class="search"
+      id="search"
+      placeholder="Search books, authors..."
+      autocomplete="off"
+    >
+  </div>
+
+  <div class="section-label">Browse by category</div>
+  <div class="categories" id="categories"></div>
+
+  <div class="book-grid" id="bookGrid"></div>
+
+</main>
+
+<footer id="about">
+  <div class="arabic">رَبِّ زِدْنِي عِلْمًا</div>
+  <p>My Lord, increase me in knowledge.</p>
+  <p>Maktabat al-Ilm · مكتبة العلم</p>
+  <p class="copyright">A library for beneficial knowledge.</p>
+</footer>
+
+<script>
+
+// BOOK DATABASE CONTINUES IN PART 2
 const books = [
 {
-title: "Kitab at-Tawheed",
-author: "Muhammad ibn Abd al-Wahhab",
-category: "Aqeedah",
-arabic: "كتاب التوحيد",
-link: "https://drive.google.com/file/d/1mtxSNm09L8_mV3Qg1r3ECT7QqPsvfwwn/view?usp=drivesdk",
-cover: "covers/IMG_e6abdb11-c6fc-40c4-a36d-c1003545b00a.jpg"
+title:"Kitab at-Tawheed",
+author:"Muhammad ibn Abd al-Wahhab",
+category:"Aqeedah",
+arabic:"كتاب التوحيد",
+language:"Arabic",
+link:"https://drive.google.com/file/d/1mtxSNm09L8_mV3Qg1r3ECT7QqPsvfwwn/view?usp=drivesdk",
+cover:"covers/IMG_e6abdb11-c6fc-40c4-a36d-c1003545b00a.jpg"
 },
 {
-title: "Tafsir Ibn Kathir",
-author: "Ismail ibn Kathir",
-category: "Tafseer",
-arabic: "تفسير ابن كثير",
-link: "https://drive.google.com/drive/folders/1ZTef_Ts6wnrYJeSP1ndRQPEYq7CdcXl_",
-cover: "covers/IMG_38a8770b-bac2-471a-b98c-327f5099acce.jpg"
+title:"Tafsir Ibn Kathir",
+author:"Ismail ibn Kathir",
+category:"Tafseer",
+arabic:"تفسير ابن كثير",
+language:"Arabic",
+link:"https://drive.google.com/drive/folders/1ZTef_Ts6wnrYJeSP1ndRQPEYq7CdcXl_",
+cover:"covers/IMG_38a8770b-bac2-471a-b98c-327f5099acce.jpg"
 },
 {
-title: "Riyad as-Salihin",
-author: "Imam an-Nawawi",
-category: "Hadith",
-arabic: "رياض الصالحين",
-link: "https://drive.google.com/drive/folders/1SX88_d8s9-G6BkqDj7XtmMAX7OpQ1AGV",
-cover: "covers/IMG_feaa29f1-5a15-4ee5-8fdf-d694fe9b5d1b.jpg"
+title:"Riyad as-Salihin",
+author:"Imam an-Nawawi",
+category:"Hadith",
+arabic:"رياض الصالحين",
+language:"Arabic",
+link:"https://drive.google.com/drive/folders/1SX88_d8s9-G6BkqDj7XtmMAX7OpQ1AGV",
+cover:"covers/IMG_feaa29f1-5a15-4ee5-8fdf-d694fe9b5d1b.jpg"
 },
 {
-title: "القلب السليم",
-author: "البندري العجلان",
-category: "Tazkiyah",
-arabic: "القلب السليم",
-link: "https://drive.google.com/drive/folders/1l8lKFZdi35bevUjbKhp3l1qgDLoZTOBO",
-cover: "covers/IMG_b87abcdd-de21-4b25-a2d9-e8e59ac83d23.jpg"
+title:"القلب السليم",
+author:"البندري العجلان",
+category:"Tazkiyah",
+arabic:"القلب السليم",
+language:"Arabic",
+link:"https://drive.google.com/drive/folders/1l8lKFZdi35bevUjbKhp3l1qgDLoZTOBO",
+cover:"covers/IMG_b87abcdd-de21-4b25-a2d9-e8e59ac83d23.jpg"
 },
 {
-title: "نثر الورود في شرح حائية ابن أبي داود",
-author: "عبد الرحمن بن عبد العزيز العقل",
-category: "Aqeedah",
-arabic: "نثر الورود في شرح حائية ابن أبي داود",
-link: "https://drive.google.com/file/d/1vjW8SuPasMCPI8z6ZEt6shu1L9MWXTxr/view?usp=drivesdk",
-cover: "covers/IMG_20261212_121154.jpg"
-},
-
-{
-title: "لطايف القرآن",
-author: "أحمد بن محمد الرازي",
-category: "Quran",
-arabic: "لطايف القرآن",
-link: "https://drive.google.com/file/d/1Z7tFTgOAmNBPC2dd3aBabxbkAjK7qLlR/view?usp=drivesdk",
-cover: "covers/IMG_20261212_202312_210.jpg"
-},
-
-{
-title: "بدر التمام شرح لامية شيخ الاسلام",
-author: "عبد الرحمن بن عبد العزيز العقل",
-category: "Aqeedah",
-arabic: "بدر التمام شرح لامبة شيخ الاسلام",
-link: "https://drive.google.com/file/d/1nioD9OBj2F5BP-UO_QL2mhIVddpeq3E0/view?usp=drivesdk",
-cover: "covers/IMG_20261212_223811_827.jpg"
-},
-
-{
-title: "منظومة القواعد الفقهية",
-author: "عبد الرحمن بن ناصر السعدي",
-category: "usool fiqh",
-arabic: "منظومة القواعد الفقهية",
-link: "https://drive.google.com/file/d/1FwXYrIqwfIqGxpuBu_V-cx1O114v0SHJ/view?usp=drivesdk",
-cover: "covers/IMG_20261213_212324_303.jpg"
-},
-
-{
-title: "تحفة الأحباب في جمع رسايل محمد بن عبد ",
-author: "محمد بن أحمد الجاوي",
-category: "Aqeedah",
-arabic: "تحفة الأحباب في جمع رسايل محمد بن عبد الوهاب",
-link: "https://drive.google.com/drive/folders/1jKgUyHffkBJjbKIgAqQlRhvsmsR1SjNg",
-cover: "covers/IMG_20261212_213747_362.jpg"
-},
-
-{
-title: "الشوق للقرآن",
-author: "د.عقيل بن سالم الشمري",
-category: "Aqeedah",
-arabic: "الشوق للقران",
-link: "https://drive.google.com/file/d/1-VBE_KLePfEti0OWFHEppnV9Qbr9rwb-/view?usp=drivesdk",
-cover: "covers/IMG_20261212_204728_625.jpg"
-},
-
-{
-title: "التسهيل في الفقه",
-author: "محمد بن علي اسباسلار البعلي الحبلي",
-category: "fiqh",
-arabic: "التسهيل في الفقه",
-link: "https://drive.google.com/file/d/1YxiqPdf4H3hed3s10agT57MSql6MHbUA/view?usp=drivesdk",
-cover: "covers/IMG_20261212_211042_458.jpg"
-},
-
-{
-
-title: "دروس اللغة",
-author: "دكتور عبد الرحيم",
-category: "Arabic",
-arabic: "دروس اللغة",
-link: "https://drive.google.com/drive/folders/1AiaVtXWXskCue7zkuvDwpVfmS4cHbyc-",
-cover: "covers/IMG_9cd740bc-3423-4c3d-9079-9bebd737981d.jpg"
+title:"نثر الورود في شرح حائية ابن أبي داود",
+author:"عبد الرحمن بن عبد العزيز العقل",
+category:"Aqeedah",
+arabic:"نثر الورود في شرح حائية ابن أبي داود",
+language:"Arabic",
+link:"https://drive.google.com/file/d/1vjW8SuPasMCPI8z6ZEt6shu1L9MWXTxr/view?usp=drivesdk",
+cover:"covers/IMG_20261212_121154.jpg"
 },
 {
-title: "Al-Ajurrumiyyah",
-author: "Ibn Ajurrum",
-category: "Arabic",
-arabic: "الآجرومية",
-link: "https://drive.google.com/drive/folders/1EpkXaFSoaMAcWye1qI_t8XBd8iu7rwgs",
-cover: "covers/IMG_30afc4ca-a0cb-444d-b5fb-682ccc2ba59c.jpg"
-},
-
-{
-title: "شرح متن الورقات ",
-author: "د.عبد الرحمن بن بدري الروقي",
-category: "usool fiqh",
-arabic: "متن الورقات",
-link: "https://drive.google.com/file/d/1_1myFInRepHsPRfTgFvG7DrNtTae35uj/view?usp=drivesdk",
-cover: "covers/IMG_20261212_204050_839.jpg"
-},
-
-{
-title: "Al-Usool ath-Thalathah",
-author: "Muhammad ibn Abd al-Wahhab",
-category: "Aqeedah",
-arabic: "الأصول الثلاثة",
-link: "https://drive.google.com/drive/folders/1h0REaQX8c9PSE4Lg3miEAmv8Ifke-4cp",
-cover: "covers/IMG_ee4a99f3-d904-4797-a706-4c8366d576d4.jpg"
+title:"لطايف القرآن",
+author:"أحمد بن محمد الرازي",
+category:"Quran",
+arabic:"لطايف القرآن",
+language:"Arabic",
+link:"https://drive.google.com/file/d/1Z7tFTgOAmNBPC2dd3aBabxbkAjK7qLlR/view?usp=drivesdk",
+cover:"covers/IMG_20261212_202312_210.jpg"
 },
 {
-title: "مقدمات علم العقيدة",
-author: "عابد بن عبد الله الثبيتي",
-category: "Aqeedah",
-arabic: "مقدمات علم العقيدة",
-link: "https://drive.google.com/file/d/1DSUIpiR9t5VIMFznRGv8qlyo74rTb5b1/view?usp=drivesdk",
-cover: "covers/IMG_20261212_192645_333.jpg"
+title:"بدر التمام شرح لامية شيخ الاسلام",
+author:"عبد الرحمن بن عبد العزيز العقل",
+category:"Aqeedah",
+arabic:"بدر التمام شرح لامية شيخ الاسلام",
+language:"Arabic",
+link:"https://drive.google.com/file/d/1nioD9OBj2F5BP-UO_QL2mhIVddpeq3E0/view?usp=drivesdk",
+cover:"covers/IMG_20261212_223811_827.jpg"
 },
-
 {
-title: "الصلاة علي الكرسي",
-author: "عبد الله بن صالح الفوزان",
-category: "fiqh",
-arabic: "الصلاة علي الكرسي",
-link: "https://drive.google.com/file/d/10meakpiQzuU0vu5gqoGyb_Gp6KxNCsfx/view?usp=drivesdk",
-cover: "covers/IMG_20261217_132559_068.jpg"
+title:"منظومة القواعد الفقهية",
+author:"عبد الرحمن بن ناصر السعدي",
+category:"usool fiqh",
+arabic:"منظومة القواعد الفقهية",
+language:"Arabic",
+link:"https://drive.google.com/file/d/1FwXYrIqwfIqGxpuBu_V-cx1O114v0SHJ/view?usp=drivesdk",
+cover:"covers/IMG_20261213_212324_303.jpg"
 },
-
 {
-title: "Bulugh al-Maram",
-author: "Ibn Hajar al-Asqalani",
-category: "Hadith",
-arabic: "بلوغ المرام",
-link: "https://drive.google.com/drive/folders/1m_FqzbfdTuiGnj8BcDo_rtyTL5_aMOfc",
-cover: "covers/IMG_d19f3ef3-8062-45a1-81af-b16e4022c186.jpg"
+title:"تحفة الأحباب في جمع رسايل محمد بن عبد",
+author:"محمد بن أحمد الجاوي",
+category:"Aqeedah",
+arabic:"تحفة الأحباب في جمع رسايل محمد بن عبد الوهاب",
+language:"Arabic",
+link:"https://drive.google.com/drive/folders/1jKgUyHffkBJjbKIgAqQlRhvsmsR1SjNg",
+cover:"covers/IMG_20261212_213747_362.jpg"
 },
-
 {
-title: "مختصر صحيح الترغيب والترهيب",
-author: "د.مسند بن محسن القحطاني",
-category: "Hadith",
-arabic: "عنوان الكتاب",
-link: "https://drive.google.com/file/d/1Dla0Wjr11NxNiG7hPmallLGF5kY3nXqr/view?usp=drivesdk",
-cover: "covers/IMG_20261217_132905_162.jpg"
+title:"الشوق للقرآن",
+author:"د.عقيل بن سالم الشمري",
+category:"Aqeedah",
+arabic:"الشوق للقران",
+language:"Arabic",
+link:"https://drive.google.com/file/d/1-VBE_KLePfEti0OWFHEppnV9Qbr9rwb-/view?usp=drivesdk",
+cover:"covers/IMG_20261212_204728_625.jpg"
 },
-
+{
+title:"التسهيل في الفقه",
+author:"محمد بن علي اسباسلار البعلي الحبلي",
+category:"fiqh",
+arabic:"التسهيل في الفقه",
+language:"Arabic",
+link:"https://drive.google.com/file/d/1YxiqPdf4H3hed3s10agT57MSql6MHbUA/view?usp=drivesdk",
+cover:"covers/IMG_20261212_211042_458.jpg"
+},
+{
+title:"دروس اللغة",
+author:"دكتور عبد الرحيم",
+category:"Arabic",
+arabic:"دروس اللغة",
+language:"Arabic",
+link:"https://drive.google.com/drive/folders/1AiaVtXWXskCue7zkuvDwpVfmS4cHbyc-",
+cover:"covers/IMG_9cd740bc-3423-4c3d-9079-9bebd737981d.jpg"
+},
+{
+title:"Al-Ajurrumiyyah",
+author:"Ibn Ajurrum",
+category:"Arabic",
+arabic:"الآجرومية",
+language:"Arabic",
+link:"https://drive.google.com/drive/folders/1EpkXaFSoaMAcWye1qI_t8XBd8iu7rwgs",
+cover:"covers/IMG_30afc4ca-a0cb-444d-b5fb-682ccc2ba59c.jpg"
+},
+{
+title:"شرح متن الورقات",
+author:"د.عبد الرحمن بن بدري الروقي",
+category:"usool fiqh",
+arabic:"متن الورقات",
+language:"Arabic",
+link:"https://drive.google.com/file/d/1_1myFInRepHsPRfTgFvG7DrNtTae35uj/view?usp=drivesdk",
+cover:"covers/IMG_20261212_204050_839.jpg"
+},
+{
+title:"Al-Usool ath-Thalathah",
+author:"Muhammad ibn Abd al-Wahhab",
+category:"Aqeedah",
+arabic:"الأصول الثلاثة",
+language:"Arabic",
+link:"https://drive.google.com/drive/folders/1h0REaQX8c9PSE4Lg3miEAmv8Ifke-4cp",
+cover:"covers/IMG_ee4a99f3-d904-4797-a706-4c8366d576d4.jpg"
+},
+{
+title:"مقدمات علم العقيدة",
+author:"عابد بن عبد الله الثبيتي",
+category:"Aqeedah",
+arabic:"مقدمات علم العقيدة",
+language:"Arabic",
+link:"https://drive.google.com/file/d/1DSUIpiR9t5VIMFznRGv8qlyo74rTb5b1/view?usp=drivesdk",
+cover:"covers/IMG_20261212_192645_333.jpg"
+},
+{
+title:"الصلاة علي الكرسي",
+author:"عبد الله بن صالح الفوزان",
+category:"fiqh",
+arabic:"الصلاة علي الكرسي",
+language:"Arabic",
+link:"https://drive.google.com/file/d/10meakpiQzuU0vu5gqoGyb_Gp6KxNCsfx/view?usp=drivesdk",
+cover:"covers/IMG_20261217_132559_068.jpg"
+},
+{
+title:"Bulugh al-Maram",
+author:"Ibn Hajar al-Asqalani",
+category:"Hadith",
+arabic:"بلوغ المرام",
+language:"Arabic",
+link:"https://drive.google.com/drive/folders/1m_FqzbfdTuiGnj8BcDo_rtyTL5_aMOfc",
+cover:"covers/IMG_d19f3ef3-8062-45a1-81af-b16e4022c186.jpg"
+},
+{
+title:"مختصر صحيح الترغيب والترهيب",
+author:"د.مسند بن محسن القحطاني",
+category:"Hadith",
+arabic:"عنوان الكتاب",
+language:"Arabic",
+link:"https://drive.google.com/file/d/1Dla0Wjr11NxNiG7hPmallLGF5kY3nXqr/view?usp=drivesdk",
+cover:"covers/IMG_20261217_132905_162.jpg"
+}
 ];
 
-let active = "All";
+const languages = [
+ {id:"Arabic",symbol:"العربية",name:"Arabic"},
+ {id:"Urdu",symbol:"اردو",name:"Urdu"},
+ {id:"English",symbol:"EN",name:"English"}
+];
 
-const grid = document.getElementById("bookGrid");
-const search = document.getElementById("search");
-const categoryBox = document.getElementById("categories");
+let activeLanguage="Arabic";
+let activeCategory="All";
 
-function safe(value) {
-return String(value ?? "").replace(/[&<>"']/g, c => ({
-"&": "&",
-"<": "<",
-">": ">",
-'"': """,
-"'": "'"
-})[c]);
+const grid=document.getElementById("bookGrid");
+const search=document.getElementById("search");
+const categoryBox=document.getElementById("categories");
+const languageGrid=document.getElementById("languageGrid");
+
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[c]);
 }
 
-function renderCategories() {
-const list = ["All", ...new Set(books.map(b => b.category))];
+function getLanguageBooks(){
+ return books.filter(b=>(b.language||"Arabic")===activeLanguage);
+}
 
-categoryBox.innerHTML = list.map(c =>     <button class="category ${active === c ? "active" : ""}"     data-cat="${safe(c)}">${safe(c)}</button>    ).join("");
+function renderLanguages(){
+ languageGrid.innerHTML=languages.map(lang=>{
+  const count=books.filter(b=>
+   (b.language||"Arabic")===lang.id
+  ).length;
 
-categoryBox.querySelectorAll("button").forEach(btn => {
-btn.addEventListener("click", () => {
-active = btn.dataset.cat;
+  return `
+   <button type="button"
+    class="language-card ${activeLanguage===lang.id?"active":""}"
+    data-language="${lang.id}">
+    <span class="language-symbol">${lang.symbol}</span>
+    <span class="language-name">${lang.name}</span>
+    <span class="language-count">${count} Books</span>
+   </button>
+  `;
+ }).join("");
+
+ languageGrid.querySelectorAll("button").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+   activeLanguage=btn.dataset.language;
+   activeCategory="All";
+   search.value="";
+   renderLanguages();
+   renderCategories();
+   renderBooks();
+  });
+ });
+}
+
+function renderCategories(){
+ const languageBooks=getLanguageBooks();
+ const categories=[
+  "All",
+  ...new Set(languageBooks.map(b=>b.category))
+ ];
+
+ if(!categories.includes(activeCategory)){
+  activeCategory="All";
+ }
+
+ categoryBox.innerHTML=categories.map(cat=>`
+  <button type="button"
+   class="category ${activeCategory===cat?"active":""}"
+   data-category="${safe(cat)}">
+   ${safe(cat)}
+  </button>
+ `).join("");
+
+ categoryBox.querySelectorAll("button").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+   activeCategory=btn.dataset.category;
+   renderCategories();
+   renderBooks();
+  });
+ });
+}
+
+function renderBooks(){
+ const languageBooks=getLanguageBooks();
+ const query=search.value.toLowerCase().trim();
+
+ const result=languageBooks.filter(book=>{
+  const categoryMatch=
+   activeCategory==="All"||
+   book.category===activeCategory;
+
+  const searchMatch=[
+   book.title,
+   book.author,
+   book.category,
+   book.arabic
+  ].join(" ").toLowerCase().includes(query);
+
+  return categoryMatch&&searchMatch;
+ });
+
+ document.getElementById("libraryTitle").textContent=
+  activeLanguage+" Library";
+
+ document.getElementById("bookCount").textContent=
+  result.length+" Books";
+
+ if(!result.length){
+  grid.innerHTML=`
+   <div class="empty">
+    <strong>No books found</strong>
+    Try another search or choose a different category.
+   </div>
+  `;
+  return;
+ }
+
+ grid.innerHTML=result.map((book,index)=>{
+  const validLink=
+   /^https:\/\/(drive\.google\.com|docs\.google\.com)\//.test(book.link);
+
+  return `
+   <article class="book-card"
+    style="animation-delay:${Math.min(index,8)*.05}s">
+
+    <div class="cover">
+     <div class="cover-design">
+      <div class="arabic">${safe(book.arabic)}</div>
+      <div class="english">${safe(book.title)}</div>
+      <small>MAKTABAT AL-ILM</small>
+     </div>
+
+     ${book.cover?`
+      <img src="${safe(book.cover)}"
+       alt="${safe(book.title)} cover"
+       loading="lazy"
+       onerror="this.remove()">
+     `:""}
+    </div>
+
+    <span class="category-label">${safe(book.category)}</span>
+    <h3>${safe(book.title)}</h3>
+    <div class="author">${safe(book.author)}</div>
+
+    ${validLink?`
+     <a class="open-book"
+      href="${safe(book.link)}"
+      target="_blank"
+      rel="noopener noreferrer">
+      Open Book ↗
+     </a>
+    `:`
+     <div class="open-book">Coming Soon</div>
+    `}
+
+   </article>
+  `;
+ }).join("");
+}
+
+search.addEventListener("input",renderBooks);
+
+renderLanguages();
 renderCategories();
 renderBooks();
-});
-});
-}
 
-function renderBooks() {
-const q = search.value.toLowerCase().trim();
-
-const result = books.filter(b => {
-const categoryMatch =
-active === "All" || b.category === active;
-
-const searchMatch =    
-  [b.title, b.author, b.category, b.arabic]    
-  .join(" ").toLowerCase().includes(q);    
-
-return categoryMatch && searchMatch;
-
-});
-
-if (!result.length) {
-grid.innerHTML = '<div class="empty">No books found.</div>';
-return;
-}
-
-grid.innerHTML = result.map(b => {
-const validLink =
-/^https://(drive.google.com|docs.google.com)//.test(b.link);
-
-return `    
-  <article class="book-card">    
-
-    <div class="cover">    
-      <div class="cover-design">    
-        <div class="arabic">${safe(b.arabic)}</div>    
-        <div class="english">${safe(b.title)}</div>    
-        <small>MAKTABAT AL-ILM</small>    
-      </div>    
-      ${b.cover ? `    
-        <img src="${safe(b.cover)}"    
-          alt="${safe(b.title)} cover"    
-          onerror="this.remove()">    
-      ` : ""}    
-    </div>    
-
-    <span class="category-label">${safe(b.category)}</span>    
-
-    <h3>${safe(b.title)}</h3>    
-
-    <div class="author">${safe(b.author)}</div>    
-
-    ${validLink ? `    
-      <a class="open-book"    
-        href="${safe(b.link)}"    
-        target="_blank"    
-        rel="noopener noreferrer">    
-        Open Book ↗    
-      </a>    
-    ` : `    
-      <div class="open-book" style="opacity:.55">    
-        Coming Soon    
-      </div>    
-    `}    
-
-  </article>    
-`;
-
-}).join("");
-}
-
-search.addEventListener("input", renderBooks);
-
-renderCategories();
-renderBooks();
-
-</script>  </body>
-
- </html>
+</script>
+</body>
+</html>
