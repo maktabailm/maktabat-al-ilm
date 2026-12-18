@@ -4,502 +4,513 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102f29">
+<meta name="theme-color" content="#103d32">
 <title>Maktabat al-Ilm | مكتبة العلم</title>
+<meta name="description" content="A beautiful Islamic digital library for students of knowledge and readers.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --green:#103d32;
-  --green2:#176653;
-  --purple:#59418c;
-  --gold:#d4ad65;
-  --cream:#fffaf0;
-  --white:#ffffff;
-  --ink:#202b27;
-  --muted:#858b86;
-  --line:#eae8df;
-  --shadow:0 15px 45px rgba(24,53,43,.09);
+:root{
+--green:#103d32;
+--green2:#176653;
+--gold:#c6a363;
+--purple:#59418c;
+--cream:#fffaf0;
+--ink:#26342e;
+--muted:#858b86;
+--line:#eae6dc;
+--shadow:0 15px 45px rgba(24,53,43,.09);
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 
 body{
-  font-family:'DM Sans',sans-serif;
-  background:var(--cream);
-  color:var(--ink);
-  overflow-x:hidden;
+font-family:'DM Sans',sans-serif;
+background:var(--cream);
+color:var(--ink);
+overflow-x:hidden;
 }
 
 button,input{font:inherit}
 
 nav{
-  position:sticky;
-  top:0;
-  z-index:100;
-  height:76px;
-  padding:0 7%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  background:rgba(255,255,255,.92);
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--line);
+position:sticky;
+top:0;
+z-index:100;
+height:76px;
+padding:0 7%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+background:rgba(255,255,255,.94);
+backdrop-filter:blur(18px);
+border-bottom:1px solid var(--line);
 }
 
 .logo{
-  font-family:'Amiri',serif;
-  font-size:29px;
-  font-weight:bold;
-  color:var(--green);
+font-family:'Amiri',serif;
+font-size:30px;
+font-weight:bold;
+color:var(--green);
 }
+
 .logo span{color:var(--gold)}
 
-.nav-links{display:flex;gap:27px}
-.nav-links a{
-  text-decoration:none;
-  color:#56615a;
-  font-size:13px;
-  transition:.3s;
+.nav-links{
+display:flex;
+gap:27px;
 }
+
+.nav-links a{
+text-decoration:none;
+color:#56615a;
+font-size:13px;
+transition:.3s;
+}
+
 .nav-links a:hover{color:var(--purple)}
 
 .hero{
-  position:relative;
-  overflow:hidden;
-  text-align:center;
-  padding:85px 20px 70px;
-  background:
-    radial-gradient(circle at 10% 20%,#e8d9b9 0,transparent 30%),
-    radial-gradient(circle at 90% 80%,#d8e9df 0,transparent 30%),
-    linear-gradient(135deg,#fffaf0,#f4f0e6);
+position:relative;
+overflow:hidden;
+text-align:center;
+padding:85px 20px 75px;
+background:
+radial-gradient(circle at 10% 20%,#e8d9b9 0,transparent 30%),
+radial-gradient(circle at 90% 80%,#d8e9df 0,transparent 30%),
+linear-gradient(135deg,#fffaf0,#f4f0e6);
 }
 
 .hero:before,.hero:after{
-  content:"";
-  position:absolute;
-  border:1px solid rgba(169,138,88,.2);
-  border-radius:50%;
-  width:300px;height:300px;
-  pointer-events:none;
+content:"";
+position:absolute;
+border:1px solid rgba(169,138,88,.2);
+border-radius:50%;
+width:350px;
+height:350px;
+pointer-events:none;
 }
-.hero:before{top:-200px;left:-100px}
-.hero:after{bottom:-220px;right:-100px}
+
+.hero:before{top:-240px;left:-100px}
+.hero:after{bottom:-250px;right:-100px}
 
 .hero-content{position:relative;z-index:1}
 
 .hero-logo{
-  font-family:'Amiri',serif;
-  color:var(--gold);
-  font-size:45px;
-  margin-bottom:10px;
-  animation:fadeUp .9s ease both;
+font-family:'Amiri',serif;
+color:var(--gold);
+font-size:46px;
+margin-bottom:12px;
 }
 
 .hero h1{
-  font-size:clamp(32px,6vw,57px);
-  line-height:1.2;
-  letter-spacing:-2px;
-  color:var(--green);
-  animation:fadeUp .9s .1s ease both;
+font-size:clamp(35px,6vw,60px);
+line-height:1.2;
+letter-spacing:-2px;
+color:var(--green);
 }
 
 .hero p{
-  max-width:590px;
-  margin:18px auto 0;
-  color:#747b75;
-  font-size:15px;
-  line-height:1.9;
-  animation:fadeUp .9s .2s ease both;
+max-width:620px;
+margin:20px auto 0;
+color:#747b75;
+font-size:16px;
+line-height:1.9;
 }
 
 .hero-tag{
-  display:inline-block;
-  margin-top:26px;
-  padding:10px 20px;
-  border:1px solid #dfd0ad;
-  background:#ffffffa6;
-  color:#947343;
-  border-radius:30px;
-  font-size:11px;
-  letter-spacing:2px;
+display:inline-block;
+margin-top:30px;
+padding:13px 25px;
+border:1px solid #dfd0ad;
+background:#ffffffa6;
+color:#947343;
+border-radius:30px;
+font-size:12px;
+letter-spacing:2px;
 }
 
 main{
-  max-width:1250px;
-  margin:auto;
-  padding:50px 25px 90px;
+max-width:1250px;
+margin:auto;
+padding:55px 25px 90px;
 }
 
 .language-panel{
-  position:relative;
-  overflow:hidden;
-  padding:38px;
-  border-radius:28px;
-  background:linear-gradient(125deg,#10392f,#145746,#342c59);
-  box-shadow:0 20px 55px rgba(16,57,47,.18);
-  text-align:center;
-  color:white;
-  margin-bottom:65px;
-  animation:fadeUp .8s ease both;
+position:relative;
+overflow:hidden;
+padding:42px 35px;
+border-radius:28px;
+background:linear-gradient(125deg,#10392f,#145746,#342c59);
+box-shadow:0 20px 55px rgba(16,57,47,.18);
+text-align:center;
+color:white;
+margin-bottom:65px;
 }
 
 .language-panel:before{
-  content:"";
-  position:absolute;
-  width:280px;height:280px;
-  border-radius:50%;
-  border:1px solid #ffffff19;
-  top:-160px;right:-70px;
+content:"";
+position:absolute;
+width:300px;
+height:300px;
+border-radius:50%;
+border:1px solid #ffffff19;
+top:-170px;
+right:-70px;
+pointer-events:none;
 }
 
 .language-panel h2{
-  position:relative;
-  font-size:28px;
-  margin-bottom:8px;
+position:relative;
+font-size:30px;
+margin-bottom:10px;
 }
 
 .language-panel>p{
-  color:#d1ddd7;
-  font-size:14px;
-  margin-bottom:28px;
+position:relative;
+color:#d1ddd7;
+font-size:15px;
+margin-bottom:30px;
 }
 
 .language-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
-  position:relative;
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:16px;
+position:relative;
 }
 
 .language-card{
-  min-height:165px;
-  padding:20px 10px;
-  border:1px solid #ffffff35;
-  border-radius:22px;
-  background:#ffffff0c;
-  color:white;
-  cursor:pointer;
-  transition:transform .35s,background .35s,box-shadow .35s;
+min-height:165px;
+padding:20px 10px;
+border:1px solid #ffffff35;
+border-radius:22px;
+background:#ffffff0c;
+color:white;
+cursor:pointer;
+transition:.3s;
 }
 
 .language-card:hover{
-  transform:translateY(-8px);
-  background:#ffffff20;
+transform:translateY(-7px);
+background:#ffffff20;
 }
 
 .language-card.active{
-  background:linear-gradient(145deg,#fff2d3,#e8d5a8);
-  color:#173d32;
-  border-color:#fff2d3;
-  box-shadow:0 12px 30px #00000025;
-  transform:translateY(-4px);
+background:linear-gradient(145deg,#fff2d3,#e8d5a8);
+color:#173d32;
+border-color:#fff2d3;
+box-shadow:0 12px 30px #00000025;
 }
 
 .language-symbol{
-  display:block;
-  font-family:'Amiri',serif;
-  font-size:38px;
-  margin-bottom:8px;
+display:block;
+font-family:'Amiri',serif;
+font-size:39px;
+margin-bottom:8px;
 }
 
 .language-name{
-  display:block;
-  font-weight:700;
-  font-size:16px;
+display:block;
+font-weight:700;
+font-size:16px;
 }
 
 .language-count{
-  display:block;
-  margin-top:9px;
-  font-size:12px;
-  opacity:.75;
+display:block;
+margin-top:9px;
+font-size:12px;
+opacity:.75;
 }
 
 .library-heading{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:23px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+flex-wrap:wrap;
+margin-bottom:23px;
 }
 
 .library-heading h2{
-  font-size:27px;
-  color:var(--green);
+font-size:29px;
+color:var(--green);
 }
 
 .count{
-  background:#f0e7d4;
-  color:#896c3d;
-  padding:9px 18px;
-  border-radius:30px;
-  font-size:12px;
-  font-weight:700;
+background:#f0e7d4;
+color:#896c3d;
+padding:10px 20px;
+border-radius:30px;
+font-size:13px;
+font-weight:700;
 }
 
-.search-wrap{position:relative;margin-bottom:35px}
+.search-wrap{
+position:relative;
+margin-bottom:35px;
+}
 
 .search{
-  width:100%;
-  padding:19px 22px 19px 52px;
-  border:1px solid var(--line);
-  border-radius:17px;
-  background:white;
-  outline:none;
-  font-size:15px;
-  box-shadow:0 5px 20px #00000005;
-  transition:.3s;
+width:100%;
+padding:20px 22px 20px 55px;
+border:1px solid var(--line);
+border-radius:17px;
+background:white;
+outline:none;
+font-size:16px;
+box-shadow:0 5px 20px #00000005;
+transition:.3s;
 }
 
 .search:focus{
-  border-color:var(--gold);
-  box-shadow:0 0 0 4px #d4ad6520;
+border-color:var(--gold);
+box-shadow:0 0 0 4px #d4ad6520;
 }
 
 .search-icon{
-  position:absolute;
-  left:19px;
-  top:50%;
-  transform:translateY(-50%);
-  color:#9a9b91;
-  font-size:19px;
+position:absolute;
+left:20px;
+top:50%;
+transform:translateY(-50%);
+color:#9a9b91;
+font-size:22px;
 }
 
 .section-label{
-  font-size:12px;
-  letter-spacing:2px;
-  color:#99978d;
-  margin-bottom:15px;
-  text-transform:uppercase;
+font-size:12px;
+letter-spacing:2px;
+color:#99978d;
+margin-bottom:17px;
+text-transform:uppercase;
 }
 
 .categories{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-bottom:32px;
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-bottom:35px;
 }
 
 .category{
-  padding:10px 19px;
-  border:1px solid var(--line);
-  background:white;
-  color:#626b64;
-  border-radius:30px;
-  cursor:pointer;
-  font-size:12px;
-  transition:.3s;
+padding:11px 19px;
+border:1px solid var(--line);
+background:white;
+color:#626b64;
+border-radius:30px;
+cursor:pointer;
+font-size:12px;
+transition:.3s;
 }
 
 .category:hover{
-  border-color:var(--purple);
-  color:var(--purple);
-  transform:translateY(-2px);
+border-color:var(--purple);
+color:var(--purple);
 }
 
 .category.active{
-  background:var(--purple);
-  color:white;
-  border-color:var(--purple);
-  box-shadow:0 6px 18px #59418c35;
+background:var(--purple);
+color:white;
+border-color:var(--purple);
+box-shadow:0 6px 18px #59418c35;
 }
 
 .book-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:23px;
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:23px;
 }
 
 .book-card{
-  min-width:0;
-  padding:15px;
-  border-radius:19px;
-  background:white;
-  border:1px solid #eeeae1;
-  box-shadow:0 5px 20px #00000006;
-  transition:transform .35s,box-shadow .35s;
-  animation:fadeUp .5s ease both;
+min-width:0;
+padding:15px;
+border-radius:19px;
+background:white;
+border:1px solid #eeeae1;
+box-shadow:0 5px 20px #00000006;
+transition:.3s;
+animation:fadeUp .5s ease both;
 }
 
 .book-card:hover{
-  transform:translateY(-9px);
-  box-shadow:var(--shadow);
-  border-color:#e2d4b5;
+transform:translateY(-7px);
+box-shadow:var(--shadow);
+border-color:#e2d4b5;
 }
 
 .cover{
-  height:255px;
-  background:linear-gradient(145deg,#f0eee6,#e6e2d7);
-  border-radius:13px;
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  position:relative;
+height:270px;
+background:linear-gradient(145deg,#f0eee6,#e6e2d7);
+border-radius:13px;
+overflow:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
 }
 
 .cover img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  position:absolute;
-  inset:0;
-  background:#f5f3ed;
-  transition:transform .5s;
+width:100%;
+height:100%;
+object-fit:contain;
+position:absolute;
+inset:0;
+background:#f5f3ed;
+transition:.5s;
 }
 
-.book-card:hover .cover img{transform:scale(1.045)}
+.book-card:hover .cover img{
+transform:scale(1.04);
+}
 
 .cover-design{
-  width:75%;
-  height:88%;
-  background:linear-gradient(145deg,#245743,#102e23);
-  border:4px double #c9ae77;
-  color:#f0dcae;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  padding:12px;
+width:75%;
+height:88%;
+background:linear-gradient(145deg,#245743,#102e23);
+border:4px double #c9ae77;
+color:#f0dcae;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:12px;
 }
 
 .cover-design .arabic{
-  font-family:'Amiri',serif;
-  font-size:26px;
+font-family:'Amiri',serif;
+font-size:26px;
 }
 
 .cover-design .english{
-  font-family:'Amiri',serif;
-  font-size:15px;
-  margin-top:10px;
+font-family:'Amiri',serif;
+font-size:15px;
+margin-top:10px;
 }
 
 .cover-design small{
-  font-size:8px;
-  letter-spacing:2px;
-  margin-top:15px;
+font-size:8px;
+letter-spacing:2px;
+margin-top:15px;
 }
 
 .category-label{
-  display:inline-block;
-  margin-top:15px;
-  color:#a18551;
-  font-size:10px;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
+display:inline-block;
+margin-top:15px;
+color:#a18551;
+font-size:10px;
+letter-spacing:1.5px;
+text-transform:uppercase;
 }
 
 .book-card h3{
-  margin-top:8px;
-  color:#263b32;
-  font-size:16px;
-  line-height:1.6;
-  overflow-wrap:anywhere;
+margin-top:8px;
+color:#263b32;
+font-size:16px;
+line-height:1.6;
+overflow-wrap:anywhere;
 }
 
 .author{
-  color:var(--muted);
-  font-size:12px;
-  margin-top:6px;
-  min-height:35px;
-  overflow-wrap:anywhere;
+color:var(--muted);
+font-size:12px;
+margin-top:6px;
+min-height:35px;
+overflow-wrap:anywhere;
 }
 
 .open-book{
-  display:block;
-  text-align:center;
-  margin-top:15px;
-  padding:13px;
-  border-radius:10px;
-  background:linear-gradient(110deg,var(--green),var(--green2));
-  color:white;
-  text-decoration:none;
-  font-size:13px;
-  font-weight:600;
-  transition:.3s;
+display:block;
+text-align:center;
+margin-top:15px;
+padding:13px;
+border-radius:10px;
+background:linear-gradient(110deg,var(--green),var(--green2));
+color:white;
+text-decoration:none;
+font-size:13px;
+font-weight:600;
+transition:.3s;
 }
 
 .open-book:hover{
-  background:linear-gradient(110deg,var(--purple),#8062ac);
-  box-shadow:0 8px 18px #59418c35;
+background:linear-gradient(110deg,var(--purple),#8062ac);
 }
 
 .empty{
-  grid-column:1/-1;
-  padding:65px 20px;
-  text-align:center;
-  background:white;
-  border:1px dashed #d9d3c5;
-  border-radius:20px;
-  color:#85857f;
-  line-height:2;
+grid-column:1/-1;
+padding:65px 20px;
+text-align:center;
+background:white;
+border:1px dashed #d9d3c5;
+border-radius:20px;
+color:#85857f;
+line-height:2;
 }
 
 .empty strong{
-  display:block;
-  font-size:20px;
-  color:var(--green);
+display:block;
+font-size:20px;
+color:var(--green);
 }
 
 footer{
-  text-align:center;
-  padding:55px 20px;
-  background:linear-gradient(120deg,#102f29,#1c5141);
-  color:#d7e2db;
-  line-height:2;
+text-align:center;
+padding:55px 20px;
+background:linear-gradient(120deg,#102f29,#1c5141);
+color:#d7e2db;
+line-height:2;
 }
 
 footer .arabic{
-  font-family:'Amiri',serif;
-  color:var(--gold);
-  font-size:34px;
+font-family:'Amiri',serif;
+color:var(--gold);
+font-size:35px;
 }
 
-footer p{font-size:12px}
+footer p{font-size:13px}
 footer .copyright{margin-top:20px;opacity:.65}
 
 @keyframes fadeUp{
-  from{opacity:0;transform:translateY(22px)}
-  to{opacity:1;transform:translateY(0)}
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
 }
 
 @media(max-width:800px){
-  .book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cover{height:210px}
-  main{padding:35px 17px 65px}
-  .language-panel{padding:30px 18px}
+.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cover{height:220px}
+main{padding:40px 17px 65px}
+.language-panel{padding:35px 18px}
 }
 
 @media(max-width:480px){
-  nav{height:65px;padding:0 16px}
-  .logo{font-size:23px}
-  .nav-links{gap:13px}
-  .nav-links a{font-size:11px}
-  .hero{padding:60px 18px 50px}
-  .hero-logo{font-size:37px}
-  .hero h1{font-size:35px}
-  .hero p{font-size:13px}
-  .language-panel{border-radius:22px;margin-bottom:45px}
-  .language-panel h2{font-size:23px}
-  .language-grid{gap:9px}
-  .language-card{min-height:150px;padding:15px 5px;border-radius:17px}
-  .language-symbol{font-size:30px}
-  .language-name{font-size:13px}
-  .language-count{font-size:10px}
-  .library-heading h2{font-size:23px}
-  .book-grid{gap:12px}
-  .book-card{padding:9px;border-radius:14px}
-  .cover{height:185px}
-  .book-card h3{font-size:13px}
-  .author{font-size:10px}
-  .open-book{font-size:11px;padding:11px 5px}
-  .category{padding:9px 13px}
+nav{height:65px;padding:0 16px}
+.logo{font-size:24px}
+.nav-links{gap:13px}
+.nav-links a{font-size:11px}
+.hero{padding:60px 18px 55px}
+.hero-logo{font-size:38px}
+.hero h1{font-size:35px}
+.hero p{font-size:14px}
+.language-panel{border-radius:22px;margin-bottom:45px}
+.language-panel h2{font-size:24px}
+.language-grid{gap:9px}
+.language-card{min-height:145px;padding:15px 5px;border-radius:17px}
+.language-symbol{font-size:30px}
+.language-name{font-size:13px}
+.language-count{font-size:10px}
+.library-heading h2{font-size:23px}
+.book-grid{gap:12px}
+.book-card{padding:9px;border-radius:14px}
+.cover{height:185px}
+.book-card h3{font-size:13px}
+.author{font-size:10px}
+.open-book{font-size:11px;padding:11px 5px}
+.category{padding:9px 13px}
 }
 </style>
 </head>
@@ -507,68 +518,65 @@ footer .copyright{margin-top:20px;opacity:.65}
 <body>
 
 <nav>
-  <div class="logo">مكتبة <span>العلم</span></div>
-  <div class="nav-links">
-    <a href="#discover">Discover</a>
-    <a href="#categories">Categories</a>
-    <a href="#about">About</a>
-  </div>
+<div class="logo">مكتبة <span>العلم</span></div>
+<div class="nav-links">
+<a href="#discover">Discover</a>
+<a href="#categories">Categories</a>
+<a href="#about">About</a>
+</div>
 </nav>
 
 <section class="hero">
-  <div class="hero-content">
-    <div class="hero-logo">مَكْتَبَةُ الْعِلْمِ</div>
-    <h1>Discover Beneficial<br>Knowledge</h1>
-    <p>
-      A beautiful collection of Islamic books and beneficial
-      resources for students of knowledge and readers.
-    </p>
-    <div class="hero-tag">A JOURNEY TOWARDS KNOWLEDGE</div>
-  </div>
+<div class="hero-content">
+<div class="hero-logo">مَكْتَبَةُ الْعِلْمِ</div>
+<h1>Discover Beneficial<br>Knowledge</h1>
+<p>
+A beautiful collection of Islamic books and beneficial
+resources for students of knowledge and readers.
+</p>
+<div class="hero-tag">A JOURNEY TOWARDS KNOWLEDGE</div>
+</div>
 </section>
 
 <main id="discover">
 
-  <section class="language-panel">
-    <h2>Choose Your Language</h2>
-    <p>Select a language to explore its book collection.</p>
-    <div class="language-grid" id="languageGrid"></div>
-  </section>
+<section class="language-panel">
+<h2>Choose Your Language</h2>
+<p>Select a language to explore its book collection.</p>
+<div class="language-grid" id="languageGrid"></div>
+</section>
 
-  <div class="library-heading">
-    <h2 id="libraryTitle">Arabic Library</h2>
-    <span class="count" id="bookCount">0 Books</span>
-  </div>
+<div class="library-heading">
+<h2 id="libraryTitle">Arabic Library</h2>
+<span class="count" id="bookCount">0 Books</span>
+</div>
 
-  <div class="search-wrap">
-    <span class="search-icon">⌕</span>
-    <input
-      type="search"
-      class="search"
-      id="search"
-      placeholder="Search books, authors..."
-      autocomplete="off"
-    >
-  </div>
+<div class="search-wrap">
+<span class="search-icon">⌕</span>
+<input type="search" class="search" id="search"
+placeholder="Search books, authors..."
+autocomplete="off">
+</div>
 
-  <div class="section-label">Browse by category</div>
-  <div class="categories" id="categories"></div>
+<div class="section-label">Browse by category</div>
+<div class="categories" id="categories"></div>
 
-  <div class="book-grid" id="bookGrid"></div>
+<div class="book-grid" id="bookGrid"></div>
 
 </main>
 
 <footer id="about">
-  <div class="arabic">رَبِّ زِدْنِي عِلْمًا</div>
-  <p>My Lord, increase me in knowledge.</p>
-  <p>Maktabat al-Ilm · مكتبة العلم</p>
-  <p class="copyright">A library for beneficial knowledge.</p>
+<div class="arabic">رَبِّ زِدْنِي عِلْمًا</div>
+<p>My Lord, increase me in knowledge.</p>
+<p>Maktabat al-Ilm · مكتبة العلم</p>
+<p class="copyright">A library for beneficial knowledge.</p>
 </footer>
 
 <script>
 
-// BOOK DATABASE CONTINUES IN PART 2
+// BOOK DATABASE
 const books = [
+
 {
 title:"Kitab at-Tawheed",
 author:"Muhammad ibn Abd al-Wahhab",
@@ -578,6 +586,7 @@ language:"Arabic",
 link:"https://drive.google.com/file/d/1mtxSNm09L8_mV3Qg1r3ECT7QqPsvfwwn/view?usp=drivesdk",
 cover:"covers/IMG_e6abdb11-c6fc-40c4-a36d-c1003545b00a.jpg"
 },
+
 {
 title:"Tafsir Ibn Kathir",
 author:"Ismail ibn Kathir",
@@ -587,6 +596,7 @@ language:"Arabic",
 link:"https://drive.google.com/drive/folders/1ZTef_Ts6wnrYJeSP1ndRQPEYq7CdcXl_",
 cover:"covers/IMG_38a8770b-bac2-471a-b98c-327f5099acce.jpg"
 },
+
 {
 title:"Riyad as-Salihin",
 author:"Imam an-Nawawi",
@@ -596,6 +606,7 @@ language:"Arabic",
 link:"https://drive.google.com/drive/folders/1SX88_d8s9-G6BkqDj7XtmMAX7OpQ1AGV",
 cover:"covers/IMG_feaa29f1-5a15-4ee5-8fdf-d694fe9b5d1b.jpg"
 },
+
 {
 title:"القلب السليم",
 author:"البندري العجلان",
@@ -605,6 +616,7 @@ language:"Arabic",
 link:"https://drive.google.com/drive/folders/1l8lKFZdi35bevUjbKhp3l1qgDLoZTOBO",
 cover:"covers/IMG_b87abcdd-de21-4b25-a2d9-e8e59ac83d23.jpg"
 },
+
 {
 title:"نثر الورود في شرح حائية ابن أبي داود",
 author:"عبد الرحمن بن عبد العزيز العقل",
@@ -614,6 +626,7 @@ language:"Arabic",
 link:"https://drive.google.com/file/d/1vjW8SuPasMCPI8z6ZEt6shu1L9MWXTxr/view?usp=drivesdk",
 cover:"covers/IMG_20261212_121154.jpg"
 },
+
 {
 title:"لطايف القرآن",
 author:"أحمد بن محمد الرازي",
@@ -623,6 +636,7 @@ language:"Arabic",
 link:"https://drive.google.com/file/d/1Z7tFTgOAmNBPC2dd3aBabxbkAjK7qLlR/view?usp=drivesdk",
 cover:"covers/IMG_20261212_202312_210.jpg"
 },
+
 {
 title:"بدر التمام شرح لامية شيخ الاسلام",
 author:"عبد الرحمن بن عبد العزيز العقل",
@@ -632,42 +646,47 @@ language:"Arabic",
 link:"https://drive.google.com/file/d/1nioD9OBj2F5BP-UO_QL2mhIVddpeq3E0/view?usp=drivesdk",
 cover:"covers/IMG_20261212_223811_827.jpg"
 },
+
 {
 title:"منظومة القواعد الفقهية",
 author:"عبد الرحمن بن ناصر السعدي",
-category:"usool fiqh",
+category:"Usul al-Fiqh",
 arabic:"منظومة القواعد الفقهية",
 language:"Arabic",
 link:"https://drive.google.com/file/d/1FwXYrIqwfIqGxpuBu_V-cx1O114v0SHJ/view?usp=drivesdk",
 cover:"covers/IMG_20261213_212324_303.jpg"
 },
+
 {
-title:"تحفة الأحباب في جمع رسايل محمد بن عبد",
+title:"تحفة الأحباب في جمع رسايل محمد بن عبد الوهاب",
 author:"محمد بن أحمد الجاوي",
 category:"Aqeedah",
-arabic:"تحفة الأحباب في جمع رسايل محمد بن عبد الوهاب",
+arabic:"تحفة الأحباب",
 language:"Arabic",
 link:"https://drive.google.com/drive/folders/1jKgUyHffkBJjbKIgAqQlRhvsmsR1SjNg",
 cover:"covers/IMG_20261212_213747_362.jpg"
 },
+
 {
 title:"الشوق للقرآن",
-author:"د.عقيل بن سالم الشمري",
-category:"Aqeedah",
-arabic:"الشوق للقران",
+author:"د. عقيل بن سالم الشمري",
+category:"Quran",
+arabic:"الشوق للقرآن",
 language:"Arabic",
 link:"https://drive.google.com/file/d/1-VBE_KLePfEti0OWFHEppnV9Qbr9rwb-/view?usp=drivesdk",
 cover:"covers/IMG_20261212_204728_625.jpg"
 },
+
 {
 title:"التسهيل في الفقه",
 author:"محمد بن علي اسباسلار البعلي الحبلي",
-category:"fiqh",
+category:"Fiqh",
 arabic:"التسهيل في الفقه",
 language:"Arabic",
 link:"https://drive.google.com/file/d/1YxiqPdf4H3hed3s10agT57MSql6MHbUA/view?usp=drivesdk",
 cover:"covers/IMG_20261212_211042_458.jpg"
 },
+
 {
 title:"دروس اللغة",
 author:"دكتور عبد الرحيم",
@@ -677,6 +696,7 @@ language:"Arabic",
 link:"https://drive.google.com/drive/folders/1AiaVtXWXskCue7zkuvDwpVfmS4cHbyc-",
 cover:"covers/IMG_9cd740bc-3423-4c3d-9079-9bebd737981d.jpg"
 },
+
 {
 title:"Al-Ajurrumiyyah",
 author:"Ibn Ajurrum",
@@ -686,15 +706,17 @@ language:"Arabic",
 link:"https://drive.google.com/drive/folders/1EpkXaFSoaMAcWye1qI_t8XBd8iu7rwgs",
 cover:"covers/IMG_30afc4ca-a0cb-444d-b5fb-682ccc2ba59c.jpg"
 },
+
 {
 title:"شرح متن الورقات",
-author:"د.عبد الرحمن بن بدري الروقي",
-category:"usool fiqh",
+author:"د. عبد الرحمن بن بدري الروقي",
+category:"Usul al-Fiqh",
 arabic:"متن الورقات",
 language:"Arabic",
 link:"https://drive.google.com/file/d/1_1myFInRepHsPRfTgFvG7DrNtTae35uj/view?usp=drivesdk",
 cover:"covers/IMG_20261212_204050_839.jpg"
 },
+
 {
 title:"Al-Usool ath-Thalathah",
 author:"Muhammad ibn Abd al-Wahhab",
@@ -704,6 +726,7 @@ language:"Arabic",
 link:"https://drive.google.com/drive/folders/1h0REaQX8c9PSE4Lg3miEAmv8Ifke-4cp",
 cover:"covers/IMG_ee4a99f3-d904-4797-a706-4c8366d576d4.jpg"
 },
+
 {
 title:"مقدمات علم العقيدة",
 author:"عابد بن عبد الله الثبيتي",
@@ -713,15 +736,17 @@ language:"Arabic",
 link:"https://drive.google.com/file/d/1DSUIpiR9t5VIMFznRGv8qlyo74rTb5b1/view?usp=drivesdk",
 cover:"covers/IMG_20261212_192645_333.jpg"
 },
+
 {
-title:"الصلاة علي الكرسي",
+title:"الصلاة على الكرسي",
 author:"عبد الله بن صالح الفوزان",
-category:"fiqh",
-arabic:"الصلاة علي الكرسي",
+category:"Fiqh",
+arabic:"الصلاة على الكرسي",
 language:"Arabic",
 link:"https://drive.google.com/file/d/10meakpiQzuU0vu5gqoGyb_Gp6KxNCsfx/view?usp=drivesdk",
 cover:"covers/IMG_20261217_132559_068.jpg"
 },
+
 {
 title:"Bulugh al-Maram",
 author:"Ibn Hajar al-Asqalani",
@@ -731,40 +756,45 @@ language:"Arabic",
 link:"https://drive.google.com/drive/folders/1m_FqzbfdTuiGnj8BcDo_rtyTL5_aMOfc",
 cover:"covers/IMG_d19f3ef3-8062-45a1-81af-b16e4022c186.jpg"
 },
+
 {
 title:"مختصر صحيح الترغيب والترهيب",
-author:"د.مسند بن محسن القحطاني",
+author:"د. مسند بن محسن القحطاني",
 category:"Hadith",
-arabic:"عنوان الكتاب",
+arabic:"مختصر صحيح الترغيب والترهيب",
 language:"Arabic",
 link:"https://drive.google.com/file/d/1Dla0Wjr11NxNiG7hPmallLGF5kY3nXqr/view?usp=drivesdk",
 cover:"covers/IMG_20261217_132905_162.jpg"
-}
-  {
-  title: "The fundamental of tawheed",
-  author: "Bilal Philips",
-  category: "Aqeedah",
-    english: "tawheed",
-  link: "https://drive.google.com/file/d/1HllFGIonVr9rs5NfPJpnZY-w8Z4Uhjio/view?usp=drivesdk",
-  cover: "covers/81tUEovOp6L._AC_UF1000,1000_QL80_FMwebp_.webp"
 },
 
 {
-  title: "The relief from the distress ",
-  author: "ibn taymiyyah",
-  category: "tazkiyah",
-    english: "tazkiyah",
-  link: "https://drive.google.com/file/d/1HF02gonqwCBs8l1CTh2vnAIjLHjbQXaI/view?usp=drivesdk",
-  cover: "covers/An_Explanation_To_The_Dua_Of_Yunus.jpg"
+title:"The Fundamentals of Tawheed",
+author:"Bilal Philips",
+category:"Aqeedah",
+arabic:"أصول التوحيد",
+language:"English",
+link:"https://drive.google.com/file/d/1HllFGIonVr9rs5NfPJpnZY-w8Z4Uhjio/view?usp=drivesdk",
+cover:"covers/81tUEovOp6L._AC_UF1000,1000_QL80_FMwebp_.webp"
 },
 
+{
+title:"The Relief from the Distress",
+author:"Ibn Taymiyyah",
+category:"Tazkiyah",
+arabic:"",
+language:"English",
+link:"https://drive.google.com/file/d/1HF02gonqwCBs8l1CTh2vnAIjLHjbQXaI/view?usp=drivesdk",
+cover:"covers/An_Explanation_To_The_Dua_Of_Yunus.jpg"
+}
 
 ];
 
-const languages = [
- {id:"Arabic",symbol:"العربية",name:"Arabic"},
- {id:"Urdu",symbol:"اردو",name:"Urdu"},
- {id:"English",symbol:"EN",name:"English"}
+// LANGUAGES
+
+const languages=[
+{id:"Arabic",symbol:"العربية",name:"Arabic"},
+{id:"Urdu",symbol:"اردو",name:"Urdu"},
+{id:"English",symbol:"EN",name:"English"}
 ];
 
 let activeLanguage="Arabic";
@@ -775,161 +805,221 @@ const search=document.getElementById("search");
 const categoryBox=document.getElementById("categories");
 const languageGrid=document.getElementById("languageGrid");
 
+// SECURITY / TEXT FORMATTING
+
 function safe(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- })[c]);
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+})[c]);
 }
+
+// GET BOOKS BY LANGUAGE
 
 function getLanguageBooks(){
- return books.filter(b=>(b.language||"Arabic")===activeLanguage);
+return books.filter(b=>b.language===activeLanguage);
 }
+
+// DISPLAY LANGUAGES
 
 function renderLanguages(){
- languageGrid.innerHTML=languages.map(lang=>{
-  const count=books.filter(b=>
-   (b.language||"Arabic")===lang.id
-  ).length;
 
-  return `
-   <button type="button"
-    class="language-card ${activeLanguage===lang.id?"active":""}"
-    data-language="${lang.id}">
-    <span class="language-symbol">${lang.symbol}</span>
-    <span class="language-name">${lang.name}</span>
-    <span class="language-count">${count} Books</span>
-   </button>
-  `;
- }).join("");
+languageGrid.innerHTML=languages.map(lang=>{
 
- languageGrid.querySelectorAll("button").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-   activeLanguage=btn.dataset.language;
-   activeCategory="All";
-   search.value="";
-   renderLanguages();
-   renderCategories();
-   renderBooks();
-  });
- });
+const count=books.filter(b=>b.language===lang.id).length;
+
+return `
+<button type="button"
+class="language-card ${activeLanguage===lang.id?"active":""}"
+data-language="${lang.id}">
+
+<span class="language-symbol">${lang.symbol}</span>
+<span class="language-name">${lang.name}</span>
+<span class="language-count">${count} Books</span>
+
+</button>
+`;
+
+}).join("");
+
+languageGrid.querySelectorAll("button").forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+activeLanguage=btn.dataset.language;
+activeCategory="All";
+search.value="";
+
+renderLanguages();
+renderCategories();
+renderBooks();
+
+});
+
+});
+
 }
+
+// DISPLAY CATEGORIES
 
 function renderCategories(){
- const languageBooks=getLanguageBooks();
- const categories=[
-  "All",
-  ...new Set(languageBooks.map(b=>b.category))
- ];
 
- if(!categories.includes(activeCategory)){
-  activeCategory="All";
- }
+const languageBooks=getLanguageBooks();
 
- categoryBox.innerHTML=categories.map(cat=>`
-  <button type="button"
-   class="category ${activeCategory===cat?"active":""}"
-   data-category="${safe(cat)}">
-   ${safe(cat)}
-  </button>
- `).join("");
+const categories=[
+"All",
+...new Set(languageBooks.map(b=>b.category).filter(Boolean))
+];
 
- categoryBox.querySelectorAll("button").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-   activeCategory=btn.dataset.category;
-   renderCategories();
-   renderBooks();
-  });
- });
+if(!categories.includes(activeCategory)){
+activeCategory="All";
 }
+
+categoryBox.innerHTML=categories.map(cat=>`
+
+<button type="button"
+class="category ${activeCategory===cat?"active":""}"
+data-category="${safe(cat)}">
+
+${safe(cat)}
+
+</button>
+
+`).join("");
+
+categoryBox.querySelectorAll("button").forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+activeCategory=btn.dataset.category;
+
+renderCategories();
+renderBooks();
+
+});
+
+});
+
+}
+
+// DISPLAY BOOKS
 
 function renderBooks(){
- const languageBooks=getLanguageBooks();
- const query=search.value.toLowerCase().trim();
 
- const result=languageBooks.filter(book=>{
-  const categoryMatch=
-   activeCategory==="All"||
-   book.category===activeCategory;
+const languageBooks=getLanguageBooks();
+const query=search.value.toLowerCase().trim();
 
-  const searchMatch=[
-   book.title,
-   book.author,
-   book.category,
-   book.arabic
-  ].join(" ").toLowerCase().includes(query);
+const result=languageBooks.filter(book=>{
 
-  return categoryMatch&&searchMatch;
- });
+const categoryMatch=
+activeCategory==="All"||
+book.category===activeCategory;
 
- document.getElementById("libraryTitle").textContent=
-  activeLanguage+" Library";
+const searchMatch=[
+book.title,
+book.author,
+book.category,
+book.arabic
+].join(" ").toLowerCase().includes(query);
 
- document.getElementById("bookCount").textContent=
-  result.length+" Books";
+return categoryMatch&&searchMatch;
 
- if(!result.length){
-  grid.innerHTML=`
-   <div class="empty">
-    <strong>No books found</strong>
-    Try another search or choose a different category.
-   </div>
-  `;
-  return;
- }
+});
 
- grid.innerHTML=result.map((book,index)=>{
-  const validLink=
-   /^https:\/\/(drive\.google\.com|docs\.google\.com)\//.test(book.link);
+document.getElementById("libraryTitle").textContent=
+activeLanguage+" Library";
 
-  return `
-   <article class="book-card"
-    style="animation-delay:${Math.min(index,8)*.05}s">
+document.getElementById("bookCount").textContent=
+result.length+" Books";
 
-    <div class="cover">
-     <div class="cover-design">
-      <div class="arabic">${safe(book.arabic)}</div>
-      <div class="english">${safe(book.title)}</div>
-      <small>MAKTABAT AL-ILM</small>
-     </div>
+if(!result.length){
 
-     ${book.cover?`
-      <img src="${safe(book.cover)}"
-       alt="${safe(book.title)} cover"
-       loading="lazy"
-       onerror="this.remove()">
-     `:""}
-    </div>
+grid.innerHTML=`
+<div class="empty">
+<strong>No books found</strong>
+Try another search or choose a different category.
+</div>
+`;
 
-    <span class="category-label">${safe(book.category)}</span>
-    <h3>${safe(book.title)}</h3>
-    <div class="author">${safe(book.author)}</div>
+return;
 
-    ${validLink?`
-     <a class="open-book"
-      href="${safe(book.link)}"
-      target="_blank"
-      rel="noopener noreferrer">
-      Open Book ↗
-     </a>
-    `:`
-     <div class="open-book">Coming Soon</div>
-    `}
-
-   </article>
-  `;
- }).join("");
 }
 
+grid.innerHTML=result.map((book,index)=>{
+
+const validLink=
+typeof book.link==="string"&&
+/^(https:\/\/drive\.google\.com\/|https:\/\/docs\.google\.com\/)/.test(book.link);
+
+const cover=book.cover?
+`
+<img src="${safe(book.cover)}"
+alt="${safe(book.title)} book cover"
+loading="lazy"
+onerror="this.style.display='none'">
+`:"";
+
+return `
+
+<article class="book-card"
+style="animation-delay:${Math.min(index,8)*.05}s">
+
+<div class="cover">
+
+<div class="cover-design">
+
+<div class="arabic">${safe(book.arabic||book.title)}</div>
+
+<div class="english">${safe(book.title)}</div>
+
+<small>MAKTABAT AL-ILM</small>
+
+</div>
+
+${cover}
+
+</div>
+
+<div class="category-label">${safe(book.category)}</div>
+
+<h3>${safe(book.title)}</h3>
+
+<div class="author">${safe(book.author)}</div>
+
+${validLink?
+`<a class="open-book"
+href="${safe(book.link)}"
+target="_blank"
+rel="noopener noreferrer">
+Open Book ↗
+</a>`:
+`<span class="open-book">Link unavailable</span>`
+}
+
+</article>
+
+`;
+
+}).join("");
+
+}
+
+// SEARCH
+
 search.addEventListener("input",renderBooks);
+
+// INITIALIZE WEBSITE
 
 renderLanguages();
 renderCategories();
 renderBooks();
 
 </script>
+
 </body>
 </html>
+
+  
